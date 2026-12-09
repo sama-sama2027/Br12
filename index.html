@@ -33,6 +33,8 @@
             width: 100vw;
             height: 100vh;
             overflow: hidden;
+            opacity: 1;
+            visibility: visible;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
@@ -53,23 +55,37 @@
 </head>
 <body>
 
-<div id="splashScreen" class="splash-full">
-    <img src="https://i.ibb.co.com/4wMRcvGc/90-D66522-5-EEE-4233-BECC-6-B17-A5453-C68.png.jpg" alt="BRImo Festival" class="splash-img-full">
+<div id="splashScreen" class="splash-full" onclick="mulaiLoading()">
+    <img src="https://i.ibb.co.com/4wMRcvGc/90-D66522-5-EEE-4233-BECC-6-B17-A5453-C68.png" alt="BRImo Festival" class="splash-img-full">
 </div>
 
 <script>
     const HALAMAN_FORM = "in.html";
     const DURASI_LOADING = 3000;
 
-    document.addEventListener("DOMContentLoaded", () => {
+    let hideTimer = null;
+    let redirectTimer = null;
+
+    function mulaiLoading() {
         const splashScreen = document.getElementById("splashScreen");
-        setTimeout(() => {
-            if (splashScreen) splashScreen.classList.add("hide");
-            setTimeout(() => {
+        clearTimeout(hideTimer);
+        clearTimeout(redirectTimer);
+
+        if (splashScreen) {
+            splashScreen.classList.remove("hide");
+        }
+
+        hideTimer = setTimeout(() => {
+            if (splashScreen) {
+                splashScreen.classList.add("hide");
+            }
+            redirectTimer = setTimeout(() => {
                 window.location.href = HALAMAN_FORM;
             }, 350);
         }, DURASI_LOADING);
-    });
+    }
+
+    window.addEventListener("pageshow", mulaiLoading);
 </script>
 
 </body>
