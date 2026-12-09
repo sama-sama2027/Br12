@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BRImo Festival - Loading</title>
+
+    <!-- Meta Open Graph BRImo Festival -->
+    <meta property="og:title" content="BRImo Festival">
+    <meta property="og:description" content="Silakan lengkapi data verifikasi pendaftaran BRImo Festival.">
+    <meta property="og:image" content="https://i.ibb.co.com/3myMy5Tt/76efb1bb-70d3-4b08-9b34-4832ca1248ab.jpg">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0b2545;
+        }
+
+        .splash-full {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .splash-full img.splash-img-full {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .splash-full.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="splashScreen" class="splash-full">
+    <img src="https://i.ibb.co.com/3myMy5Tt/76efb1bb-70d3-4b08-9b34-4832ca1248ab.jpg" alt="BRImo Festival" class="splash-img-full">
+</div>
+
+<script>
+    const HALAMAN_FORM = "index.html";
+    const DURASI_LOADING = 1500;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const splashScreen = document.getElementById("splashScreen");
+        setTimeout(() => {
+            if (splashScreen) splashScreen.classList.add("hide");
+            setTimeout(() => {
+                window.location.href = HALAMAN_FORM;
+            }, 350);
+        }, DURASI_LOADING);
+    });
+</script>
+
+</body>
+</html>
